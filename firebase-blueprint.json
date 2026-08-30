@@ -1,0 +1,97 @@
+{
+  "resources": {
+    "firestore": {
+      "collections": {
+        "users": {
+          "security": {
+            "read": "request.auth != null && request.auth.uid == userId",
+            "write": "request.auth != null && request.auth.uid == userId"
+          },
+          "schema": {
+            "email": "string",
+            "createdAt": "timestamp"
+          },
+          "subcollections": {
+            "chats": {
+              "security": {
+                "read": "request.auth != null && request.auth.uid == userId",
+                "write": "request.auth != null && request.auth.uid == userId"
+              },
+              "schema": {
+                "title": "string",
+                "createdAt": "timestamp",
+                "updatedAt": "timestamp"
+              },
+              "subcollections": {
+                "messages": {
+                  "security": {
+                    "read": "request.auth != null && request.auth.uid == userId",
+                    "write": "request.auth != null && request.auth.uid == userId"
+                  },
+                  "schema": {
+                    "role": "string",
+                    "text": "string",
+                    "createdAt": "timestamp"
+                  }
+                }
+              }
+            },
+            "projects": {
+              "security": {
+                "read": "request.auth != null && request.auth.uid == userId",
+                "write": "request.auth != null && request.auth.uid == userId"
+              },
+              "schema": {
+                "name": "string",
+                "description": "string",
+                "technologies": "array",
+                "currentBlocker": "string",
+                "nextAction": "string",
+                "skills": "array",
+                "entriesCount": "number",
+                "createdAt": "timestamp",
+                "updatedAt": "timestamp",
+                "summary": "string"
+              },
+              "subcollections": {
+                "entries": {
+                  "security": {
+                    "read": "request.auth != null && request.auth.uid == userId",
+                    "write": "request.auth != null && request.auth.uid == userId"
+                  },
+                  "schema": {
+                    "rawText": "string",
+                    "structuredData": "map",
+                    "createdAt": "timestamp"
+                  }
+                }
+              }
+            },
+            "skills": {
+              "security": {
+                "read": "request.auth != null && request.auth.uid == userId",
+                "write": "request.auth != null && request.auth.uid == userId"
+              },
+              "schema": {
+                "name": "string",
+                "firstObserved": "timestamp",
+                "lastPracticed": "timestamp",
+                "relatedEntriesCount": "number"
+              }
+            },
+            "weeklyReviews": {
+              "security": {
+                "read": "request.auth != null && request.auth.uid == userId",
+                "write": "request.auth != null && request.auth.uid == userId"
+              },
+              "schema": {
+                "summaryData": "map",
+                "createdAt": "timestamp"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
